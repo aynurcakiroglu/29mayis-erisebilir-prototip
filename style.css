@@ -24,12 +24,17 @@ html {
 }
 
 /* A / A+ / A++ düğmeleri için yazı boyutu sınıfları */
+/* A- / A / A+ / A++ düğmeleri için belirgin yazı boyutu sınıfları */
+html.font-small {
+  font-size: 13px;
+}
+
 html.font-large {
-  font-size: 18px;
+  font-size: 20px;
 }
 
 html.font-xlarge {
-  font-size: 20px;
+  font-size: 25px;
 }
 
 body {
