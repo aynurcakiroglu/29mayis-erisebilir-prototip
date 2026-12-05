@@ -22,8 +22,8 @@ html {
   scroll-behavior: smooth;
 }
 
-html.font-small { font-size: 12px; }
-html.font-large { font-size: 21px; }
+html.font-small  { font-size: 12px; }
+html.font-large  { font-size: 21px; }
 html.font-xlarge { font-size: 26px; }
 
 body {
