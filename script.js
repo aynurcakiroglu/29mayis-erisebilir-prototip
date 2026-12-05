@@ -1,10 +1,10 @@
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", function () {
   // 1. Yazı Boyutu Kontrolleri (A- / A / A+ / A++)
   const htmlEl = document.documentElement;
   const fontButtons = document.querySelectorAll(".font-btn");
 
-  fontButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
+  fontButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
       const size = btn.dataset.size;
 
       htmlEl.classList.remove("font-small", "font-large", "font-xlarge");
@@ -12,7 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (size === "large") htmlEl.classList.add("font-large");
       if (size === "xlarge") htmlEl.classList.add("font-xlarge");
 
-      fontButtons.forEach((b) => {
+      fontButtons.forEach(function (b) {
         b.setAttribute("aria-pressed", b === btn ? "true" : "false");
       });
     });
@@ -23,16 +23,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const mainNav = document.getElementById("ana-navigasyon");
 
   if (menuToggle && mainNav) {
-    menuToggle.addEventListener("click", () => {
+    menuToggle.addEventListener("click", function () {
       const isOpen = mainNav.classList.toggle("is-open");
       menuToggle.setAttribute("aria-expanded", String(isOpen));
-      menuToggle.setAttribute(
-        "aria-label",
-        isOpen ? "Ana menüyü kapat" : "Ana menüyü aç"
-      );
+      menuToggle.setAttribute("aria-label", isOpen ? "Ana menüyü kapat" : "Ana menüyü aç");
     });
 
-    document.addEventListener("keydown", (e) => {
+    document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && mainNav.classList.contains("is-open")) {
         mainNav.classList.remove("is-open");
         menuToggle.setAttribute("aria-expanded", "false");
@@ -50,16 +47,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const statusEl = document.getElementById("slider-status");
 
   let currentIndex = 0;
-  const prefersReducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let isPaused = prefersReducedMotion;
   let autoPlayTimer = null;
 
   function showSlide(index) {
     currentIndex = (index + slides.length) % slides.length;
 
-    slides.forEach((slide, i) => {
+    slides.forEach(function (slide, i) {
       const active = i === currentIndex;
       slide.classList.toggle("is-active", active);
       slide.setAttribute("aria-hidden", String(!active));
@@ -67,7 +62,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     if (statusEl) {
-      statusEl.textContent = `Slayt ${currentIndex + 1} / ${slides.length}`;
+      statusEl.textContent = "Slayt " + (currentIndex + 1) + " / " + slides.length;
     }
   }
 
@@ -80,7 +75,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function startAutoPlay() {
     stopAutoPlay();
     if (!isPaused) {
-      autoPlayTimer = setInterval(() => {
+      autoPlayTimer = setInterval(function () {
         showSlide(currentIndex + 1);
       }, 6000);
     }
@@ -98,22 +93,35 @@ document.addEventListener("DOMContentLoaded", () => {
     updatePauseButton();
     startAutoPlay();
 
-    prevBtn?.addEventListener("click", () => showSlide(currentIndex - 1));
-    nextBtn?.addEventListener("click", () => showSlide(currentIndex + 1));
+    if (prevBtn) {
+      prevBtn.addEventListener("click", function () {
+        showSlide(currentIndex - 1);
+      });
+    }
 
-    pauseBtn?.addEventListener("click", () => {
-      isPaused = !isPaused;
-      updatePauseButton();
-      if (isPaused) {
-        stopAutoPlay();
-      } else {
-        startAutoPlay();
-      }
-    });
+    if (nextBtn) {
+      nextBtn.addEventListener("click", function () {
+        showSlide(currentIndex + 1);
+      });
+    }
+
+    if (pauseBtn) {
+      pauseBtn.addEventListener("click", function () {
+        isPaused = !isPaused;
+        updatePauseButton();
+        if (isPaused) {
+          stopAutoPlay();
+        } else {
+          startAutoPlay();
+        }
+      });
+    }
 
     const sliderSection = document.querySelector(".hero-slider");
-    sliderSection?.addEventListener("focusin", stopAutoPlay);
-    sliderSection?.addEventListener("focusout", startAutoPlay);
+    if (sliderSection) {
+      sliderSection.addEventListener("focusin", stopAutoPlay);
+      sliderSection.addEventListener("focusout", startAutoPlay);
+    }
   }
 
   // 4. Sayfa İçi Arama Filtreleme
@@ -123,7 +131,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const searchableItems = document.querySelectorAll(".card, .event-item");
 
   function resetSearch() {
-    searchableItems.forEach((item) => {
+    searchableItems.forEach(function (item) {
       item.hidden = false;
     });
     if (searchStatus) {
@@ -136,7 +144,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   if (searchForm && searchInput && searchStatus) {
-    searchForm.addEventListener("submit", (e) => {
+    searchForm.addEventListener("submit", function (e) {
       e.preventDefault();
       const query = searchInput.value.trim().toLocaleLowerCase("tr-TR");
 
@@ -146,7 +154,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       let matchCount = 0;
-      searchableItems.forEach((item) => {
+      searchableItems.forEach(function (item) {
         const text = item.textContent.toLocaleLowerCase("tr-TR");
         const isMatch = text.includes(query);
         item.hidden = !isMatch;
@@ -154,19 +162,26 @@ document.addEventListener("DOMContentLoaded", () => {
       });
 
       searchStatus.classList.add("is-visible");
-      searchStatus.innerHTML = `
-        <span>"${searchInput.value.trim()}" araması için ${matchCount} sonuç bulundu.</span>
-        <button type="button" class="clear-search-btn">Aramayı Temizle</button>
-      `;
+      searchStatus.innerHTML =
+        '<span>"' +
+        searchInput.value.trim() +
+        '" araması için ' +
+        matchCount +
+        ' sonuç bulundu.</span>' +
+        '<button type="button" class="clear-search-btn">Aramayı Temizle</button>';
 
-      searchStatus
-        .querySelector(".clear-search-btn")
-        ?.addEventListener("click", () => {
+      const clearBtn = searchStatus.querySelector(".clear-search-btn");
+      if (clearBtn) {
+        clearBtn.addEventListener("click", function () {
           resetSearch();
           searchInput.focus();
         });
+      }
 
-      document.getElementById("duyurular")?.scrollIntoView({ behavior: "smooth" });
+      const duyurularEl = document.getElementById("duyurular");
+      if (duyurularEl) {
+        duyurularEl.scrollIntoView({ behavior: "smooth" });
+      }
     });
   }
 });
