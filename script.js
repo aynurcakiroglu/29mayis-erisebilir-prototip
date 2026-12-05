@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. Yazı Boyutu Kontrolleri (A / A+ / A++)
+  // 1. Yazı Boyutu Kontrolleri (A- / A / A+ / A++)
   const htmlEl = document.documentElement;
   const fontButtons = document.querySelectorAll(".font-btn");
 
@@ -111,9 +111,62 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    // Klavye odağı slider içindeyken otomatik geçişi geçici durdur
     const sliderSection = document.querySelector(".hero-slider");
     sliderSection?.addEventListener("focusin", stopAutoPlay);
     sliderSection?.addEventListener("focusout", startAutoPlay);
+  }
+
+  // 4. Sayfa İçi Arama Filtreleme
+  const searchForm = document.querySelector(".site-search");
+  const searchInput = document.getElementById("arama-kutusu");
+  const searchStatus = document.getElementById("search-status");
+  const searchableItems = document.querySelectorAll(".card, .event-item");
+
+  function resetSearch() {
+    searchableItems.forEach((item) => {
+      item.hidden = false;
+    });
+    if (searchStatus) {
+      searchStatus.classList.remove("is-visible");
+      searchStatus.innerHTML = "";
+    }
+    if (searchInput) {
+      searchInput.value = "";
+    }
+  }
+
+  if (searchForm && searchInput && searchStatus) {
+    searchForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const query = searchInput.value.trim().toLocaleLowerCase("tr-TR");
+
+      if (!query) {
+        resetSearch();
+        return;
+      }
+
+      let matchCount = 0;
+      searchableItems.forEach((item) => {
+        const text = item.textContent.toLocaleLowerCase("tr-TR");
+        const isMatch = text.includes(query);
+        item.hidden = !isMatch;
+        if (isMatch) matchCount++;
+      });
+
+      searchStatus.classList.add("is-visible");
+      searchStatus.innerHTML = `
+        <span>"${searchInput.value.trim()}" araması için ${matchCount} sonuç bulundu.</span>
+        <button type="button" class="clear-search-btn">Aramayı Temizle</button>
+      `;
+
+      searchStatus
+        .querySelector(".clear-search-btn")
+        ?.addEventListener("click", () => {
+          resetSearch();
+          searchInput.focus();
+        });
+
+      document.getElementById("duyurular")?.scrollIntoView({ behavior: "smooth" });
+    });
   }
 });
