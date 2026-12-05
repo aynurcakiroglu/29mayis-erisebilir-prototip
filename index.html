@@ -1,282 +1,359 @@
-/* İstanbul 29 Mayıs Üniversitesi — Erişilebilir Prototip
-   Betik <head> içinde "defer" ile yüklenir; yine de DOM hazır değilse bekler. */
-(function () {
-  "use strict";
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>İstanbul 29 Mayıs Üniversitesi | Erişilebilir Ana Sayfa</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- defer: betik, sayfa tamamen okunduktan sonra çalışır -->
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a href="#ana-icerik" class="skip-link">Ana içeriğe geç</a>
 
-  function init() {
-    initFontSize();
-    initMobileMenu();
-    initSlider();
-    initSearch();
-  }
+  <!-- 1. Üst Bilgi ve Menü -->
+  <header id="site-header" class="site-header">
+    <div class="top-bar">
+      <div class="container top-bar-inner">
+        <nav class="top-links" aria-label="Hızlı bağlantılar">
+          <a href="#iletisim">İletişim</a>
+          <a href="https://aday.29mayis.edu.tr/" target="_blank" rel="noopener noreferrer">
+            Aday Öğrenci <span class="sr-only">(yeni sekmede açılır)</span>
+          </a>
+          <a href="https://obs.29mayis.edu.tr" target="_blank" rel="noopener noreferrer">
+            Öğrenci Bilgi Sistemi <span class="sr-only">(yeni sekmede açılır)</span>
+          </a>
+        </nav>
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
-  } else {
-    init();
-  }
+        <div class="accessibility-tools" role="group" aria-labelledby="yazi-boyutu-etiket">
+          <span id="yazi-boyutu-etiket" class="tools-label">Yazı Boyutu:</span>
+          <button type="button" class="font-btn" data-size="small" aria-pressed="false">
+            <span aria-hidden="true">A-</span><span class="sr-only">Küçük</span>
+          </button>
+          <button type="button" class="font-btn" data-size="normal" aria-pressed="true">
+            <span aria-hidden="true">A</span><span class="sr-only">Normal</span>
+          </button>
+          <button type="button" class="font-btn" data-size="large" aria-pressed="false">
+            <span aria-hidden="true">A+</span><span class="sr-only">Büyük</span>
+          </button>
+          <button type="button" class="font-btn" data-size="xlarge" aria-pressed="false">
+            <span aria-hidden="true">A++</span><span class="sr-only">Çok büyük</span>
+          </button>
+        </div>
+      </div>
+    </div>
 
-  /* ---------------------------------------------------------------
-     1. Yazı Boyutu Kontrolleri (A- / A / A+ / A++) — tercih hatırlanır
-  ---------------------------------------------------------------- */
-  function initFontSize() {
-    var htmlEl = document.documentElement;
-    var fontButtons = document.querySelectorAll(".font-btn");
-    var sizeClasses = { small: "font-small", normal: "", large: "font-large", xlarge: "font-xlarge" };
+    <div class="container header-main">
+      <a href="#site-header" class="brand-logo">
+        <img src="29mayislogo.png" alt="" class="logo-img">
+        <span class="logo-text">
+          <span>İstanbul 29 Mayıs</span>
+          <span>Üniversitesi</span>
+        </span>
+      </a>
 
-    function applySize(size) {
-      if (!(size in sizeClasses)) size = "normal";
-      htmlEl.classList.remove("font-small", "font-large", "font-xlarge");
-      if (sizeClasses[size]) htmlEl.classList.add(sizeClasses[size]);
+      <button
+        type="button"
+        id="menu-toggle"
+        class="menu-toggle"
+        aria-expanded="false"
+        aria-controls="ana-navigasyon"
+      >
+        <span aria-hidden="true">☰</span> Menü
+      </button>
+    </div>
 
-      fontButtons.forEach(function (b) {
-        b.setAttribute("aria-pressed", b.dataset.size === size ? "true" : "false");
-      });
+    <!-- Arama solda, ana menü sağda -->
+    <div class="header-nav-bar">
+      <div class="container header-nav-inner">
+        <form class="site-search" role="search" aria-label="Site içi arama" action="#duyurular">
+          <label for="arama-kutusu" class="sr-only">Duyuru, etkinlik veya birim ara</label>
+          <input
+            id="arama-kutusu"
+            type="search"
+            name="q"
+            placeholder="Duyuru, etkinlik veya birim ara..."
+            autocomplete="off"
+          >
+          <button type="submit">Ara</button>
+        </form>
 
-      try { localStorage.setItem("yaziBoyutu", size); } catch (e) { /* depolama kapalı olabilir */ }
-    }
+        <nav id="ana-navigasyon" class="main-nav" aria-label="Ana menü">
+          <ul>
+            <li><a href="#universitemiz">Üniversitemiz</a></li>
+            <li><a href="#akademik">Akademik</a></li>
+            <li><a href="#duyurular">Duyurular</a></li>
+            <li><a href="#etkinlikler">Etkinlikler</a></li>
+            <li><a href="https://kutuphane.29mayis.edu.tr/tr" target="_blank" rel="noopener noreferrer">Kütüphane <span class="sr-only">(yeni sekmede açılır)</span></a></li>
+            <li><a href="https://aday.29mayis.edu.tr/" target="_blank" rel="noopener noreferrer">Aday Öğrenci <span class="sr-only">(yeni sekmede açılır)</span></a></li>
+            <li><a href="#iletisim">İletişim</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
 
-    var saved = "normal";
-    try { saved = localStorage.getItem("yaziBoyutu") || "normal"; } catch (e) { /* yok say */ }
-    applySize(saved);
+  <!-- 2. Ana İçerik -->
+  <main id="ana-icerik" tabindex="-1">
+    <!-- Arama sonucu bildirimi: canlı bölge sayfa yüklenirken hazır olmalı -->
+    <div id="search-status" class="search-status" hidden>
+      <div class="container search-status-inner">
+        <p id="search-message" role="status" aria-live="polite"></p>
+        <button type="button" id="clear-search" class="clear-search-btn">Aramayı Temizle</button>
+      </div>
+    </div>
 
-    fontButtons.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        applySize(btn.dataset.size);
-      });
-    });
-  }
+    <section id="universitemiz" class="hero-intro" aria-labelledby="sayfa-basligi">
+      <div class="container">
+        <h1 id="sayfa-basligi">İstanbul 29 Mayıs Üniversitesi</h1>
+      </div>
+    </section>
 
-  /* ---------------------------------------------------------------
-     2. Erişilebilir Mobil Menü
-  ---------------------------------------------------------------- */
-  function initMobileMenu() {
-    var menuToggle = document.getElementById("menu-toggle");
-    var mainNav = document.getElementById("ana-navigasyon");
-    if (!menuToggle || !mainNav) return;
+    <section class="hero-slider" aria-roledescription="manşet" aria-labelledby="manset-baslik">
+      <div class="container">
+        <h2 id="manset-baslik" class="sr-only">Öne çıkan duyurular</h2>
 
-    function setMenu(open) {
-      mainNav.classList.toggle("is-open", open);
-      menuToggle.setAttribute("aria-expanded", String(open));
-    }
+        <div class="slider-controls">
+          <div class="slider-buttons">
+            <button type="button" id="prev-slide" class="slider-btn">
+              <span aria-hidden="true">◀</span> Önceki <span class="sr-only">slayt</span>
+            </button>
+            <button type="button" id="pause-slide" class="slider-btn">
+              <span aria-hidden="true">⏸</span> Duraklat
+            </button>
+            <button type="button" id="next-slide" class="slider-btn">
+              Sonraki <span class="sr-only">slayt</span> <span aria-hidden="true">▶</span>
+            </button>
+          </div>
+          <p id="slider-status" class="slider-status" aria-live="off">Slayt 1 / 3</p>
+        </div>
 
-    menuToggle.addEventListener("click", function () {
-      setMenu(!mainNav.classList.contains("is-open"));
-    });
+        <div class="slides-wrapper" id="slides">
+          <article class="slide is-active" role="group" aria-roledescription="slayt" aria-label="1 / 3">
+            <div class="slide-content">
+              <span class="slide-tag">Aday Öğrenci</span>
+              <h3>2026–2027 Akademik Yılı Başvuruları Başladı</h3>
+              <p>Lisans ve lisansüstü programlarımız hakkında ayrıntılı bilgiye ve başvuru takvimine buradan ulaşabilirsiniz.</p>
+              <a href="https://aday.29mayis.edu.tr/" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                Aday Öğrenci Sayfasına Git <span class="sr-only">(yeni sekmede açılır)</span>
+              </a>
+            </div>
+          </article>
 
-    // Esc: menü açıksa kapat, odağı düğmeye geri ver
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && mainNav.classList.contains("is-open")) {
-        setMenu(false);
-        menuToggle.focus();
-      }
-    });
+          <article class="slide" role="group" aria-roledescription="slayt" aria-label="2 / 3" hidden>
+            <div class="slide-content">
+              <span class="slide-tag">Araştırma</span>
+              <h3>Üniversitemizden Uluslararası Bilimsel İş Birliği</h3>
+              <p>İktisadi ve İdari Bilimler Fakültemiz ev sahipliğinde düzenlenen sempozyum ve etkinlikleri inceleyebilirsiniz.</p>
+              <a href="https://www.29mayis.edu.tr/tr/etkinlikler" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                Etkinlik Takvimini Gör <span class="sr-only">(yeni sekmede açılır)</span>
+              </a>
+            </div>
+          </article>
 
-    // Sayfa içi bağlantıya tıklanınca menüyü kapat
-    mainNav.addEventListener("click", function (e) {
-      if (e.target.closest("a") && window.matchMedia("(max-width: 820px)").matches) {
-        setMenu(false);
-      }
-    });
-  }
+          <article class="slide" role="group" aria-roledescription="slayt" aria-label="3 / 3" hidden>
+            <div class="slide-content">
+              <span class="slide-tag">Duyurular</span>
+              <h3>Güncel Akademik Duyurular ve Sınav Takvimleri</h3>
+              <p>Tüm öğrencilerimiz için yayımlanan güncel duyuru ve yönergeleri buradan takip edebilirsiniz.</p>
+              <a href="https://www.29mayis.edu.tr/tr/duyurular" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                Tüm Duyuruları Gör <span class="sr-only">(yeni sekmede açılır)</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-  /* ---------------------------------------------------------------
-     3. Erişilebilir Manşet (Slider)
-  ---------------------------------------------------------------- */
-  function initSlider() {
-    var sliderSection = document.querySelector(".hero-slider");
-    if (!sliderSection) return;
+    <section id="duyurular" class="content-section searchable-section" aria-labelledby="duyurular-baslik">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="duyurular-baslik">Duyurular</h2>
+          <a href="https://www.29mayis.edu.tr/tr/duyurular" target="_blank" rel="noopener noreferrer" class="section-link">
+            Tüm Duyuruları Görüntüle <span class="sr-only">(yeni sekmede açılır)</span>
+          </a>
+        </div>
 
-    var slides = sliderSection.querySelectorAll(".slide");
-    var prevBtn = document.getElementById("prev-slide");
-    var nextBtn = document.getElementById("next-slide");
-    var pauseBtn = document.getElementById("pause-slide");
-    var statusEl = document.getElementById("slider-status");
-    if (slides.length === 0) return;
+        <div class="cards-grid">
+          <article class="card searchable">
+            <time datetime="2026-12-04" class="card-date">4 Aralık 2026</time>
+            <h3>Uluslararası Ofis Müdürlüğünden Duyuru</h3>
+            <p>Erasmus+ öğrenci öğrenim ve staj hareketliliği başvuruları hakkında güncel bilgilendirme.</p>
+            <a href="https://www.29mayis.edu.tr/tr/duyurular" target="_blank" rel="noopener noreferrer" class="card-link">
+              Duyuru detayını aç <span class="sr-only">: Uluslararası Ofis Müdürlüğünden Duyuru (yeni sekmede açılır)</span>
+            </a>
+          </article>
 
-    var INTERVAL = 6000;
-    var currentIndex = 0;
-    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var userPaused = reduceMotion;   // kullanıcı (veya sistem ayarı) durdurdu mu?
-    var tempPaused = false;          // fare üstünde / odak içinde iken geçici durma
-    var timer = null;
+          <article class="card searchable">
+            <time datetime="2026-11-26" class="card-date">26 Kasım 2026</time>
+            <h3>Erasmus+ İngilizce Yeterlik Sınavı Duyurusu</h3>
+            <p>Değişim programına başvuran öğrencilerimizin sınav tarihleri ve salon bilgileri yayımlanmıştır.</p>
+            <a href="https://www.29mayis.edu.tr/tr/duyurular" target="_blank" rel="noopener noreferrer" class="card-link">
+              Sınav duyurusunu aç <span class="sr-only">: Erasmus+ İngilizce Yeterlik Sınavı (yeni sekmede açılır)</span>
+            </a>
+          </article>
 
-    function showSlide(index, announce) {
-      currentIndex = (index + slides.length) % slides.length;
+          <article class="card searchable">
+            <time datetime="2026-11-13" class="card-date">13 Kasım 2026</time>
+            <h3>Sosyal Transkript Uygulaması Yönergesi</h3>
+            <p>Öğrencilerimizin sosyal ve kültürel etkinliklerini belgeleyen yeni yönerge yürürlüğe girdi.</p>
+            <a href="https://www.29mayis.edu.tr/tr/duyurular" target="_blank" rel="noopener noreferrer" class="card-link">
+              Yönerge duyurusunu aç <span class="sr-only">: Sosyal Transkript Uygulaması Yönergesi (yeni sekmede açılır)</span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
 
-      slides.forEach(function (slide, i) {
-        var active = i === currentIndex;
-        slide.classList.toggle("is-active", active);
-        slide.hidden = !active;
-      });
+    <section id="etkinlikler" class="content-section alt-bg searchable-section" aria-labelledby="etkinlikler-baslik">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="etkinlikler-baslik">Etkinlikler</h2>
+          <a href="https://www.29mayis.edu.tr/tr/etkinlikler" target="_blank" rel="noopener noreferrer" class="section-link">
+            Tüm Etkinlikleri Görüntüle <span class="sr-only">(yeni sekmede açılır)</span>
+          </a>
+        </div>
 
-      if (statusEl) {
-        // Otomatik geçişte ekran okuyucuyu rahatsız etme; elle geçişte duyur
-        statusEl.setAttribute("aria-live", announce ? "polite" : "off");
-        statusEl.textContent = "Slayt " + (currentIndex + 1) + " / " + slides.length;
-      }
-    }
+        <ul class="event-list">
+          <li class="event-item searchable">
+            <time class="event-date-box" datetime="2026-12-12T14:00">
+              <span class="event-day">12</span>
+              <span class="event-month">Aralık</span>
+            </time>
+            <div class="event-details">
+              <span class="status-badge upcoming">Yaklaşan Etkinlik</span>
+              <h3>Dijital Erişilebilirlik ve Kapsayıcı Tasarım Paneli</h3>
+              <p>Saat 14:00 • Elmalıkent Yerleşkesi Konferans Salonu</p>
+            </div>
+          </li>
 
-    function stopTimer() {
-      if (timer) {
-        clearInterval(timer);
-        timer = null;
-      }
-    }
+          <li class="event-item searchable">
+            <time class="event-date-box" datetime="2026-12-18T10:30">
+              <span class="event-day">18</span>
+              <span class="event-month">Aralık</span>
+            </time>
+            <div class="event-details">
+              <span class="status-badge upcoming">Yaklaşan Etkinlik</span>
+              <h3>İktisadi ve İdari Bilimler Fakültesi Kariyer Günleri</h3>
+              <p>Saat 10:30 • A Blok Büyük Amfi</p>
+            </div>
+          </li>
 
-    function syncTimer() {
-      stopTimer();
-      if (!userPaused && !tempPaused) {
-        timer = setInterval(function () {
-          showSlide(currentIndex + 1, false);
-        }, INTERVAL);
-      }
-    }
+          <li class="event-item past-event searchable">
+            <time class="event-date-box" datetime="2026-11-25T13:30">
+              <span class="event-day">25</span>
+              <span class="event-month">Kasım</span>
+            </time>
+            <div class="event-details">
+              <span class="status-badge past">Geçmiş Etkinlik</span>
+              <h3>Akademik Yazım ve Etik Atölyesi</h3>
+              <p>Saat 13:30 • Kütüphane Seminer Salonu</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
 
-    function updatePauseButton() {
-      if (!pauseBtn) return;
-      pauseBtn.innerHTML = userPaused
-        ? '<span aria-hidden="true">▶</span> Otomatik Oynat'
-        : '<span aria-hidden="true">⏸</span> Duraklat';
-      pauseBtn.classList.toggle("is-paused", userPaused);
-    }
+    <section id="akademik" class="content-section searchable-section" aria-labelledby="akademik-baslik">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="akademik-baslik">Neden İstanbul 29 Mayıs Üniversitesi?</h2>
+          <a href="https://www.29mayis.edu.tr/tr/akademik-birimler" target="_blank" rel="noopener noreferrer" class="section-link">
+            Akademik Birimleri Görüntüle <span class="sr-only">(yeni sekmede açılır)</span>
+          </a>
+        </div>
 
-    if (prevBtn) {
-      prevBtn.addEventListener("click", function () {
-        showSlide(currentIndex - 1, true);
-        syncTimer();
-      });
-    }
+        <div class="cards-grid">
+          <article class="card searchable">
+            <h3>İktisadi ve İdari Bilimler Fakültesi</h3>
+            <p>Ekonomi, siyaset bilimi, uluslararası ilişkiler ve yönetim bilişim sistemleri alanlarında güçlü akademik kadro.</p>
+            <a href="https://iibf.29mayis.edu.tr/" target="_blank" rel="noopener noreferrer" class="card-link">
+              İİBF sayfasını aç <span class="sr-only">(yeni sekmede açılır)</span>
+            </a>
+          </article>
 
-    if (nextBtn) {
-      nextBtn.addEventListener("click", function () {
-        showSlide(currentIndex + 1, true);
-        syncTimer();
-      });
-    }
+          <article class="card searchable">
+            <h3>Burs ve Destek Olanakları</h3>
+            <p>Başarı bursları, akademik danışmanlık ve engelsiz öğrenci birimi destekleriyle kesintisiz eğitim.</p>
+            <a href="https://aday.29mayis.edu.tr/" target="_blank" rel="noopener noreferrer" class="card-link">
+              Burs ve kontenjanları incele <span class="sr-only">(yeni sekmede açılır)</span>
+            </a>
+          </article>
 
-    if (pauseBtn) {
-      pauseBtn.addEventListener("click", function () {
-        userPaused = !userPaused;
-        updatePauseButton();
-        syncTimer();
-      });
-    }
+          <article class="card searchable">
+            <h3>Engelsiz Kampüs ve İletişim</h3>
+            <p>Fiziksel ve dijital ortamlarda tüm öğrencilerimiz için eşit erişim olanakları sunuyoruz.</p>
+            <a href="#iletisim" class="card-link">İletişim bilgilerine git</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
 
-    // Klavye odağı manşetin içindeyken dur (WCAG 2.2.2)
-    sliderSection.addEventListener("focusin", function () {
-      tempPaused = true;
-      syncTimer();
-    });
-    sliderSection.addEventListener("focusout", function (e) {
-      // Odak yalnızca manşetin dışına çıktıysa devam et
-      if (!sliderSection.contains(e.relatedTarget)) {
-        tempPaused = false;
-        syncTimer();
-      }
-    });
+  <!-- 3. Alt Bilgi -->
+  <footer id="site-footer" class="site-footer">
+    <div class="container footer-grid">
+      <section id="iletisim" class="footer-col" aria-labelledby="iletisim-baslik" tabindex="-1">
+        <h2 id="iletisim-baslik">İletişim Bilgileri</h2>
+        <address class="footer-address">
+          <p><strong>Ümraniye Elmalıkent Ana Yerleşkesi</strong></p>
+          <p>Elmalıkent Mah. Üniversite Cad. No: 4/1<br>Ümraniye / İstanbul</p>
+          <p>Telefon: <a href="tel:+902164740860">+90 216 474 08 60</a></p>
+          <p>Faks: +90 216 474 08 75</p>
+          <p>E-posta: <a href="mailto:29mayis@29mayis.edu.tr">29mayis@29mayis.edu.tr</a></p>
+          <p>KEP: 29mayis@hs03.kep.tr</p>
+        </address>
+        <p>
+          <a class="footer-inline-link" href="https://www.29mayis.edu.tr/tr/iletisim/ulasim" target="_blank" rel="noopener noreferrer">
+            Yol tarifi ve ulaşım <span class="sr-only">(yeni sekmede açılır)</span>
+          </a>
+        </p>
+      </section>
 
-    // Fare üzerindeyken dur
-    sliderSection.addEventListener("mouseenter", function () {
-      tempPaused = true;
-      syncTimer();
-    });
-    sliderSection.addEventListener("mouseleave", function () {
-      tempPaused = sliderSection.contains(document.activeElement);
-      syncTimer();
-    });
+      <nav class="footer-col" aria-labelledby="akademik-birimler-baslik">
+        <h2 id="akademik-birimler-baslik">Akademik Birimler</h2>
+        <ul class="footer-links">
+          <li><a href="https://www.29mayis.edu.tr/tr/akademik-birimler" target="_blank" rel="noopener noreferrer">Fakülteler <span class="sr-only">(yeni sekmede açılır)</span></a></li>
+          <li><a href="https://www.29mayis.edu.tr/tr/akademik-birimler#enstitu" target="_blank" rel="noopener noreferrer">Enstitüler <span class="sr-only">(yeni sekmede açılır)</span></a></li>
+          <li><a href="https://www.29mayis.edu.tr/tr/akademik-birimler#yadyok" target="_blank" rel="noopener noreferrer">Yüksekokullar <span class="sr-only">(yeni sekmede açılır)</span></a></li>
+          <li><a href="https://www.29mayis.edu.tr/tr/aromer" target="_blank" rel="noopener noreferrer">Araştırma Merkezleri <span class="sr-only">(yeni sekmede açılır)</span></a></li>
+          <li><a href="https://international.29mayis.edu.tr/" target="_blank" rel="noopener noreferrer">Uluslararası Ofis <span class="sr-only">(yeni sekmede açılır)</span></a></li>
+          <li><a href="http://ebs.29mayis.edu.tr/" target="_blank" rel="noopener noreferrer">Eğitim Öğretim Bilgi Sistemi <span class="sr-only">(yeni sekmede açılır)</span></a></li>
+          <li><a href="https://mezun.29mayis.edu.tr" target="_blank" rel="noopener noreferrer">Mezun Bilgi Sistemi <span class="sr-only">(yeni sekmede açılır)</span></a></li>
+        </ul>
+      </nav>
 
-    // Klavyede ← → ok tuşları (odak manşet içindeyken)
-    sliderSection.addEventListener("keydown", function (e) {
-      if (e.target.matches("input, textarea")) return;
-      if (e.key === "ArrowLeft") {
-        showSlide(currentIndex - 1, true);
-      } else if (e.key === "ArrowRight") {
-        showSlide(currentIndex + 1, true);
-      }
-    });
+      <nav class="footer-col" aria-labelledby="kurumsal-baslik">
+        <h2 id="kurumsal-baslik">Kurumsal</h2>
+        <ul class="footer-links">
+          <li><a href="https://kalite.29mayis.edu.tr/" target="_blank" rel="noopener noreferrer">Kalite <span class="sr-only">(yeni sekmede açılır)</span></a></li>
+          <li><a href="https://www.29mayis.edu.tr/tr/bilgi-edinme" target="_blank" rel="noopener noreferrer">Bilgi Edinme <span class="sr-only">(yeni sekmede açılır)</span></a></li>
+          <li><a href="https://forum.yok.gov.tr/forums/list.page" target="_blank" rel="noopener noreferrer">YÖK Bilgi Paylaşım Sistemi <span class="sr-only">(yeni sekmede açılır)</span></a></li>
+          <li><a href="https://www.cimer.gov.tr/" target="_blank" rel="noopener noreferrer">CİMER <span class="sr-only">(yeni sekmede açılır)</span></a></li>
+          <li><a href="https://www.29mayis.edu.tr/tr/medya/fotograf-galerisi" target="_blank" rel="noopener noreferrer">Fotoğraf Galerisi <span class="sr-only">(yeni sekmede açılır)</span></a></li>
+          <li><a href="https://www.29mayis.edu.tr/tr/medya/video-galeri" target="_blank" rel="noopener noreferrer">Video Galeri <span class="sr-only">(yeni sekmede açılır)</span></a></li>
+          <li><a href="https://www.29mayis.edu.tr/tr/tanitim-materyalleri" target="_blank" rel="noopener noreferrer">Katalog ve Broşürler <span class="sr-only">(yeni sekmede açılır)</span></a></li>
+        </ul>
+      </nav>
 
-    showSlide(0, false);
-    updatePauseButton();
-    syncTimer();
-  }
+      <section class="footer-col" aria-labelledby="sosyal-baslik">
+        <h2 id="sosyal-baslik">Sosyal Medya</h2>
+        <p class="footer-note">Üniversitemizin resmi sosyal medya hesapları:</p>
+        <ul class="social-links">
+          <li><a href="https://www.facebook.com/ist29mayisuni" target="_blank" rel="noopener noreferrer" class="social-btn">Facebook <span class="sr-only">(yeni sekmede açılır)</span></a></li>
+          <li><a href="https://twitter.com/ist29mayisuni" target="_blank" rel="noopener noreferrer" class="social-btn">X (Twitter) <span class="sr-only">(yeni sekmede açılır)</span></a></li>
+          <li><a href="https://www.instagram.com/ist29mayisuni/" target="_blank" rel="noopener noreferrer" class="social-btn">Instagram <span class="sr-only">(yeni sekmede açılır)</span></a></li>
+          <li><a href="https://www.youtube.com/channel/UCWeC2RRewM7w9ep1MkQjtrA" target="_blank" rel="noopener noreferrer" class="social-btn">YouTube <span class="sr-only">(yeni sekmede açılır)</span></a></li>
+        </ul>
+      </section>
+    </div>
 
-  /* ---------------------------------------------------------------
-     4. Sayfa İçi Arama Filtreleme
-  ---------------------------------------------------------------- */
-  function initSearch() {
-    var searchForm = document.querySelector(".site-search");
-    var searchInput = document.getElementById("arama-kutusu");
-    var statusBox = document.getElementById("search-status");
-    var statusMsg = document.getElementById("search-message");
-    var clearBtn = document.getElementById("clear-search");
-    if (!searchForm || !searchInput || !statusBox || !statusMsg) return;
-
-    var items = document.querySelectorAll(".searchable");
-    var sections = document.querySelectorAll(".searchable-section");
-
-    function normalize(text) {
-      return text.toLocaleLowerCase("tr-TR").replace(/\s+/g, " ").trim();
-    }
-
-    function resetSearch(moveFocus) {
-      items.forEach(function (item) { item.hidden = false; });
-      sections.forEach(function (sec) { sec.hidden = false; });
-      statusMsg.textContent = "";
-      statusBox.hidden = true;
-      searchInput.value = "";
-      if (moveFocus) searchInput.focus();
-    }
-
-    searchForm.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var rawQuery = searchInput.value.trim();
-      var query = normalize(rawQuery);
-
-      if (!query) {
-        resetSearch(false);
-        return;
-      }
-
-      var matchCount = 0;
-      var firstMatch = null;
-
-      items.forEach(function (item) {
-        var isMatch = normalize(item.textContent).indexOf(query) !== -1;
-        item.hidden = !isMatch;
-        if (isMatch) {
-          matchCount++;
-          if (!firstMatch) firstMatch = item;
-        }
-      });
-
-      // Hiç sonucu olmayan bölümü tamamen gizle
-      sections.forEach(function (sec) {
-        sec.hidden = sec.querySelectorAll(".searchable:not([hidden])").length === 0;
-      });
-
-      statusBox.hidden = false;
-      // textContent: kullanıcının yazdığı metin HTML olarak çalıştırılmaz (XSS koruması)
-      statusMsg.textContent = matchCount > 0
-        ? "\u201C" + rawQuery + "\u201D araması için " + matchCount + " sonuç bulundu."
-        : "\u201C" + rawQuery + "\u201D araması için sonuç bulunamadı. Farklı bir kelime deneyin.";
-
-      var smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      var target = firstMatch ? firstMatch.closest(".searchable-section") : statusBox;
-      if (target) {
-        target.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
-      }
-    });
-
-    // Arama kutusu elle boşaltılınca filtreyi kaldır
-    searchInput.addEventListener("search", function () {
-      if (!searchInput.value.trim()) resetSearch(false);
-    });
-
-    if (clearBtn) {
-      clearBtn.addEventListener("click", function () {
-        resetSearch(true);
-      });
-    }
-  }
-})();
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>© 2026 İstanbul 29 Mayıs Üniversitesi — Dijital Erişilebilirlik Dersi Prototipi</p>
+        <a href="#site-header" class="back-to-top">Sayfa başına dön <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
