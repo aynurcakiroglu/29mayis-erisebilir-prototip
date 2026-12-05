@@ -7,7 +7,8 @@ document.addEventListener("DOMContentLoaded", () => {
     btn.addEventListener("click", () => {
       const size = btn.dataset.size;
 
-      htmlEl.classList.remove("font-large", "font-xlarge");
+      htmlEl.classList.remove("font-small", "font-large", "font-xlarge");
+      if (size === "small") htmlEl.classList.add("font-small");
       if (size === "large") htmlEl.classList.add("font-large");
       if (size === "xlarge") htmlEl.classList.add("font-xlarge");
 
