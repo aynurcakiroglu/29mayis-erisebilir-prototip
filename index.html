@@ -7,16 +7,17 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- Klavye kullanıcıları için doğrudan içeriğe atlama bağlantısı -->
   <a href="#ana-icerik" class="skip-link">Ana içeriğe geç</a>
 
-  <!-- 1. Üst Bilgi ve Menü (Adım 2'de eklenecek) -->
   <!-- 1. Üst Bilgi ve Menü -->
   <header id="site-header" class="site-header">
     <div class="top-bar">
       <div class="container top-bar-inner">
         <div class="top-links" aria-label="Hızlı bağlantılar">
           <a href="#iletisim">İletişim</a>
+          <a href="https://aday.29mayis.edu.tr/" target="_blank" rel="noopener noreferrer">
+            Aday Öğrenci <span class="sr-only">(yeni sekmede açılır)</span>
+          </a>
           <a href="https://obs.29mayis.edu.tr" target="_blank" rel="noopener noreferrer">
             Öğrenci Bilgi Sistemi <span class="sr-only">(yeni sekmede açılır)</span>
           </a>
@@ -24,6 +25,7 @@
 
         <div class="accessibility-tools" role="group" aria-label="Yazı boyutu ayarları">
           <span class="tools-label">Yazı Boyutu:</span>
+          <button type="button" class="font-btn" data-size="small" aria-label="Küçük yazı boyutu" aria-pressed="false">A-</button>
           <button type="button" class="font-btn" data-size="normal" aria-label="Normal yazı boyutu" aria-pressed="true">A</button>
           <button type="button" class="font-btn" data-size="large" aria-label="Büyük yazı boyutu" aria-pressed="false">A+</button>
           <button type="button" class="font-btn" data-size="xlarge" aria-label="Çok büyük yazı boyutu" aria-pressed="false">A++</button>
@@ -54,6 +56,7 @@
       <nav id="ana-navigasyon" class="main-nav" aria-label="Ana menü">
         <ul>
           <li><a href="#universitemiz">Üniversitemiz</a></li>
+          <li><a href="https://aday.29mayis.edu.tr/" target="_blank" rel="noopener noreferrer">Aday Öğrenci <span class="sr-only">(yeni sekmede açılır)</span></a></li>
           <li><a href="#akademik">Akademik</a></li>
           <li><a href="#duyurular">Duyurular</a></li>
           <li><a href="#etkinlikler">Etkinlikler</a></li>
@@ -74,16 +77,11 @@
     </div>
   </header>
 
-  <!-- 2. Ana İçerik (Adım 3 ve 4'te eklenecek) -->
   <!-- 2. Ana İçerik -->
   <main id="ana-icerik" tabindex="-1">
-    <!-- Ana Sayfa Başlığı (Tek H1 - Doğru başlık hiyerarşisi için) -->
     <section id="universitemiz" class="hero-intro">
       <div class="container">
         <h1>İstanbul 29 Mayıs Üniversitesi</h1>
-        <p class="hero-subtitle">
-          Bilim, kültür ve toplumsal katkı odaklı eğitim anlayışıyla geleceğe hazırlanın.
-        </p>
       </div>
     </section>
 
@@ -92,30 +90,22 @@
       <div class="container">
         <div class="slider-controls">
           <div class="slider-buttons">
-            <button type="button" id="prev-slide" class="slider-btn" aria-label="Önceki slayt">
-              ◀ Önceki
-            </button>
-            <button type="button" id="pause-slide" class="slider-btn" aria-pressed="false">
-              ⏸ Duraklat
-            </button>
-            <button type="button" id="next-slide" class="slider-btn" aria-label="Sonraki slayt">
-              Sonraki ▶
-            </button>
+            <button type="button" id="prev-slide" class="slider-btn" aria-label="Önceki slayt">◀ Önceki</button>
+            <button type="button" id="pause-slide" class="slider-btn" aria-pressed="false">⏸ Duraklat</button>
+            <button type="button" id="next-slide" class="slider-btn" aria-label="Sonraki slayt">Sonraki ▶</button>
           </div>
-          <span id="slider-status" class="slider-status" aria-live="polite">
-            Slayt 1 / 3
-          </span>
+          <span id="slider-status" class="slider-status" aria-live="polite">Slayt 1 / 3</span>
         </div>
 
         <div class="slides-wrapper">
           <article class="slide is-active" aria-hidden="false">
             <div class="slide-content">
-              <span class="slide-tag">Akademik</span>
-              <h2>2026–2027 Akademik Yılı Başvuruları Başladı</h2>
-              <p>
-                Lisans ve lisansüstü programlarımız hakkında ayrıntılı bilgiye ve başvuru takvimine buradan ulaşabilirsiniz.
-              </p>
-              <a href="#duyurular" class="btn-primary">Başvuru Detaylarını İncele</a>
+              <span class="slide-tag">Aday Öğrenci</span>
+              <h2>2026–2027 Akademik Yılı Başvuruları ve Tanıtım</h2>
+              <p>Lisans ve lisansüstü programlarımız hakkında ayrıntılı bilgiye ve başvuru takvimine buradan ulaşabilirsiniz.</p>
+              <a href="https://aday.29mayis.edu.tr/" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                Aday Öğrenci Sayfasına Git <span class="sr-only">(yeni sekmede açılır)</span>
+              </a>
             </div>
           </article>
 
@@ -123,21 +113,21 @@
             <div class="slide-content">
               <span class="slide-tag">Araştırma</span>
               <h2>Üniversitemizden Uluslararası Bilimsel İş Birliği</h2>
-              <p>
-                İktisadi ve İdari Bilimler Fakültemiz ev sahipliğinde düzenlenen sempozyum bildirileri yayımlandı.
-              </p>
-              <a href="#etkinlikler" class="btn-primary">Sempozyum Bilgilerini Gör</a>
+              <p>Fakültelerimiz ev sahipliğinde düzenlenen sempozyum ve etkinlik takvimine buradan ulaşabilirsiniz.</p>
+              <a href="https://www.29mayis.edu.tr/tr/etkinlikler" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                Etkinlik Takvimini Gör <span class="sr-only">(yeni sekmede açılır)</span>
+              </a>
             </div>
           </article>
 
           <article class="slide" aria-hidden="true" hidden>
             <div class="slide-content">
-              <span class="slide-tag">Kampüs</span>
-              <h2>Kütüphane ve Çalışma Alanları 7/24 Açık</h2>
-              <p>
-                Vize ve final dönemlerinde öğrencilerimiz için tüm çalışma salonları kesintisiz hizmet vermektedir.
-              </p>
-              <a href="#duyurular" class="btn-primary">Kütüphane Saatlerini Gör</a>
+              <span class="slide-tag">Duyurular</span>
+              <h2>Güncel Akademik Duyurular ve Sınav Takvimleri</h2>
+              <p>Öğrencilerimiz için yayımlanan tüm resmi duyuru ve yönergeleri inceleyebilirsiniz.</p>
+              <a href="https://www.29mayis.edu.tr/tr/duyurular" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                Tüm Duyuruları Gör <span class="sr-only">(yeni sekmede açılır)</span>
+              </a>
             </div>
           </article>
         </div>
@@ -149,40 +139,50 @@
       <div class="container">
         <div class="section-header">
           <h2>Duyurular</h2>
-          <a href="#duyurular" class="section-link">Tüm duyuruları görüntüle</a>
+          <a href="https://www.29mayis.edu.tr/tr/duyurular" target="_blank" rel="noopener noreferrer" class="section-link">
+            Tüm duyuruları görüntüle <span class="sr-only">(yeni sekmede açılır)</span>
+          </a>
         </div>
 
         <div class="cards-grid">
           <article class="card">
-            <time datetime="2026-12-03" class="card-date">3 Aralık 2026</time>
-            <h3>2026–2027 Güz Dönemi Final Sınav Programı Yayımlandı</h3>
-            <p>Tüm fakülte ve yüksekokulların güncel sınav takvimine öğrenci bilgi sisteminden erişebilirsiniz.</p>
-            <a href="#duyurular" class="card-link">Final sınav programı duyurusunu oku</a>
+            <time datetime="2026-12-04" class="card-date">4 Aralık 2026</time>
+            <h3>Uluslararası Ofis Müdürlüğünden Duyuru</h3>
+            <p>Erasmus+ öğrenci öğrenim ve staj hareketliliği başvuruları hakkında güncel bilgilendirme.</p>
+            <a href="https://www.29mayis.edu.tr/tr/duyurular" target="_blank" rel="noopener noreferrer" class="card-link">
+              Duyuru detayını aç <span class="sr-only">(yeni sekmede açılır)</span>
+            </a>
           </article>
 
           <article class="card">
-            <time datetime="2026-11-28" class="card-date">28 Kasım 2026</time>
-            <h3>Kütüphane Veritabanı Eğitimi Başvuruları</h3>
-            <p>Akademik araştırma teknikleri ve kaynak tarama seminerleri için çevrimiçi kayıtlar açılmıştır.</p>
-            <a href="#duyurular" class="card-link">Kütüphane eğitimi duyurusunu oku</a>
+            <time datetime="2026-11-26" class="card-date">26 Kasım 2026</time>
+            <h3>Erasmus+ İngilizce Yeterlik Sınavı Duyurusu</h3>
+            <p>Değişim programına başvuran öğrencilerimizin sınav tarihleri ve salon bilgileri yayımlanmıştır.</p>
+            <a href="https://www.29mayis.edu.tr/tr/duyurular" target="_blank" rel="noopener noreferrer" class="card-link">
+              Sınav duyurusunu aç <span class="sr-only">(yeni sekmede açılır)</span>
+            </a>
           </article>
 
           <article class="card">
-            <time datetime="2026-11-20" class="card-date">20 Kasım 2026</time>
-            <h3>Erasmus+ Bahar Dönemi Yabancı Dil Sınavı Sonuçları</h3>
-            <p>Değişim programına başvuran öğrencilerimizin puan listesi ve yerleştirme takvimi açıklanmıştır.</p>
-            <a href="#duyurular" class="card-link">Erasmus+ sınav sonuçlarını incele</a>
+            <time datetime="2026-11-13" class="card-date">13 Kasım 2026</time>
+            <h3>Sosyal Transkript Uygulaması Yönergesi</h3>
+            <p>Öğrencilerimizin sosyal ve kültürel etkinliklerini belgeleyen yeni yönerge yürürlüğe girdi.</p>
+            <a href="https://www.29mayis.edu.tr/tr/duyurular" target="_blank" rel="noopener noreferrer" class="card-link">
+              Yönerge duyurusunu aç <span class="sr-only">(yeni sekmede açılır)</span>
+            </a>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Etkinlikler Bölümü (Tarih sırasına göre ve yüksek kontrastlı durum etiketiyle) -->
+    <!-- Etkinlikler Bölümü -->
     <section id="etkinlikler" class="content-section alt-bg">
       <div class="container">
         <div class="section-header">
           <h2>Etkinlikler</h2>
-          <a href="#etkinlikler" class="section-link">Tüm etkinlikleri görüntüle</a>
+          <a href="https://www.29mayis.edu.tr/tr/etkinlikler" target="_blank" rel="noopener noreferrer" class="section-link">
+            Tüm etkinlikleri görüntüle <span class="sr-only">(yeni sekmede açılır)</span>
+          </a>
         </div>
 
         <ul class="event-list">
@@ -230,26 +230,32 @@
       <div class="container">
         <div class="section-header">
           <h2>Neden İstanbul 29 Mayıs Üniversitesi?</h2>
-          <a href="#universitemiz" class="section-link">Üniversitemiz hakkında ayrıntılı bilgi</a>
+          <a href="https://www.29mayis.edu.tr/tr/" target="_blank" rel="noopener noreferrer" class="section-link">
+            Resmi web sitesine git <span class="sr-only">(yeni sekmede açılır)</span>
+          </a>
         </div>
 
         <div class="cards-grid">
           <article class="card">
             <h3>İktisadi ve İdari Bilimler Fakültesi</h3>
             <p>Ekonomi, siyaset bilimi, uluslararası ilişkiler ve yönetim bilişim sistemleri alanlarında güçlü akademik kadro.</p>
-            <a href="#akademik" class="card-link">İİBF bölümlerini incele</a>
+            <a href="https://iibf.29mayis.edu.tr/" target="_blank" rel="noopener noreferrer" class="card-link">
+              İİBF sayfasını aç <span class="sr-only">(yeni sekmede açılır)</span>
+            </a>
           </article>
 
           <article class="card">
             <h3>Burs ve Destek Olanakları</h3>
             <p>Başarı bursları, akademik danışmanlık ve engelsiz öğrenci birimi destekleriyle kesintisiz eğitim.</p>
-            <a href="#akademik" class="card-link">Burs olanaklarını incele</a>
+            <a href="https://aday.29mayis.edu.tr/" target="_blank" rel="noopener noreferrer" class="card-link">
+              Burs ve kontenjanları incele <span class="sr-only">(yeni sekmede açılır)</span>
+            </a>
           </article>
 
           <article class="card">
-            <h3>Engelsiz Kampüs ve Erişilebilirlik</h3>
+            <h3>Engelsiz Kampüs ve İletişim</h3>
             <p>Fiziksel ve dijital ortamlarda tüm öğrencilerimiz için eşit erişim olanakları sunuyoruz.</p>
-            <a href="#iletisim" class="card-link">Engelsiz Öğrenci Birimine ulaş</a>
+            <a href="#iletisim" class="card-link">İletişim bilgilerine git</a>
           </article>
         </div>
       </div>
@@ -259,35 +265,32 @@
   <!-- 3. Alt Bilgi -->
   <footer id="site-footer" class="site-footer">
     <div class="container footer-grid">
-      <div class="footer-col">
+      <div id="iletisim" class="footer-col">
         <h2>İletişim Bilgileri</h2>
         <address class="footer-address">
-          <p><strong>Elmalıkent Yerleşkesi</strong></p>
+          <p><strong>Ümraniye Elmalıkent Ana Yerleşkesi</strong></p>
           <p>Elmalıkent Mah. Üniversite Cad. No: 4/1 Ümraniye / İstanbul</p>
-          <p>Telefon: <a href="tel:+902164740860">0216 474 08 60</a></p>
-          <p>E-posta: <a href="mailto:bilgi@29mayis.edu.tr">bilgi@29mayis.edu.tr</a></p>
+          <p>Telefon: <a href="tel:+902164740860">+90 216 474 08 60</a></p>
+          <p>E-posta: <a href="mailto:29mayis@29mayis.edu.tr">29mayis@29mayis.edu.tr</a></p>
         </address>
       </div>
 
-      <div id="iletisim" class="footer-col">
-  <h2>İletişim Bilgileri</h2>
+      <div class="footer-col">
+        <h2>Hızlı Bağlantılar</h2>
         <ul class="footer-links">
-          <li><a href="#universitemiz">Üniversitemiz</a></li>
-          <li><a href="#akademik">Akademik Birimler</a></li>
-          <li><a href="#duyurular">Duyurular</a></li>
-          <li><a href="#etkinlikler">Etkinlikler</a></li>
+          <li><a href="https://aday.29mayis.edu.tr/" target="_blank" rel="noopener noreferrer">Aday Öğrenci <span class="sr-only">(yeni sekmede açılır)</span></a></li>
+          <li><a href="https://www.29mayis.edu.tr/tr/duyurular" target="_blank" rel="noopener noreferrer">Tüm Duyurular <span class="sr-only">(yeni sekmede açılır)</span></a></li>
+          <li><a href="https://www.29mayis.edu.tr/tr/etkinlikler" target="_blank" rel="noopener noreferrer">Tüm Etkinlikler <span class="sr-only">(yeni sekmede açılır)</span></a></li>
           <li><a href="#ana-icerik">Sayfa Başına Dön</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h2>Sosyal Medya ve Erişilebilirlik</h2>
-        <p class="footer-note">
-          Erişilebilirlikle ilgili görüş ve önerilerinizi bizimle paylaşabilirsiniz.
-        </p>
+        <h2>Sosyal Medya Hesaplarımız</h2>
+        <p class="footer-note">Üniversitemizin resmi sosyal medya kanalları:</p>
         <div class="social-links">
           <a
-            href="https://twitter.com"
+            href="https://twitter.com/ist29mayisuni"
             target="_blank"
             rel="noopener noreferrer"
             class="social-btn"
@@ -296,7 +299,7 @@
             X (Twitter)
           </a>
           <a
-            href="https://www.instagram.com"
+            href="https://www.instagram.com/ist29mayisuni/"
             target="_blank"
             rel="noopener noreferrer"
             class="social-btn"
@@ -305,7 +308,7 @@
             Instagram
           </a>
           <a
-            href="https://www.youtube.com"
+            href="https://www.youtube.com/@Istanbul29MaysUniversitesi"
             target="_blank"
             rel="noopener noreferrer"
             class="social-btn"
