@@ -95,7 +95,6 @@
 
   <!-- 2. Ana İçerik -->
   <main id="ana-icerik" tabindex="-1">
-    <!-- Arama sonucu bildirimi: canlı bölge sayfa yüklenirken hazır olmalı -->
     <div id="search-status" class="search-status" hidden>
       <div class="container search-status-inner">
         <p id="search-message" role="status" aria-live="polite"></p>
@@ -355,5 +354,109 @@
       </div>
     </div>
   </footer>
+
+  <!-- Erişilebilirlik Menüsü Sabit Düğmesi -->
+  <button
+    type="button"
+    id="a11y-toggle-btn"
+    class="a11y-fab"
+    aria-expanded="false"
+    aria-controls="a11y-panel"
+    aria-label="Erişilebilirlik Menüsünü Aç"
+  >
+    <span aria-hidden="true">♿</span> Erişilebilirlik
+  </button>
+
+  <!-- Erişilebilirlik Menüsü Paneli -->
+  <aside
+    id="a11y-panel"
+    class="a11y-panel"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="a11y-panel-title"
+    hidden
+  >
+    <div class="a11y-panel-header">
+      <h2 id="a11y-panel-title">Erişilebilirlik Menüsü</h2>
+      <button type="button" id="a11y-close-btn" class="a11y-close-btn" aria-label="Erişilebilirlik menüsünü kapat">
+        ✕
+      </button>
+    </div>
+
+    <div class="a11y-panel-body">
+      <h3 class="a11y-group-title">Özel Mod</h3>
+      <ul class="a11y-profile-list">
+        <li>
+          <button type="button" class="a11y-switch-row" role="switch" aria-checked="false" data-profile="seizure">
+            <span class="a11y-row-label">Nöbet Güvenli Profili</span>
+            <span class="a11y-switch-ui" aria-hidden="true"></span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="a11y-switch-row" role="switch" aria-checked="false" data-profile="low-vision">
+            <span class="a11y-row-label">Kısıtlı Görme Profili</span>
+            <span class="a11y-switch-ui" aria-hidden="true"></span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="a11y-switch-row" role="switch" aria-checked="false" data-profile="blind">
+            <span class="a11y-row-label">Görme Engelli Profili</span>
+            <span class="a11y-switch-ui" aria-hidden="true"></span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="a11y-switch-row" role="switch" aria-checked="false" data-profile="dyslexia">
+            <span class="a11y-row-label">Disleksi Profili</span>
+            <span class="a11y-switch-ui" aria-hidden="true"></span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="a11y-switch-row" role="switch" aria-checked="false" data-profile="elderly">
+            <span class="a11y-row-label">Yaşlılık Profili</span>
+            <span class="a11y-switch-ui" aria-hidden="true"></span>
+          </button>
+        </li>
+      </ul>
+
+      <h3 class="a11y-group-title">İçerik Ayarları</h3>
+      <div class="a11y-grid">
+        <button type="button" class="a11y-tile-btn" id="opt-line-height" aria-pressed="false">
+          <span class="a11y-tile-title">Satır Aralığı</span>
+          <span class="a11y-tile-state" id="state-line-height">Normal</span>
+        </button>
+
+        <button type="button" class="a11y-tile-btn" id="opt-text-size" aria-pressed="false">
+          <span class="a11y-tile-title">Metin Boyutu</span>
+          <span class="a11y-tile-state" id="state-text-size">Normal</span>
+        </button>
+
+        <button type="button" class="a11y-tile-btn" id="opt-big-cursor" aria-pressed="false">
+          <span class="a11y-tile-title">Büyük İmleç</span>
+          <span class="a11y-tile-state" id="state-big-cursor">Kapalı</span>
+        </button>
+
+        <button type="button" class="a11y-tile-btn" id="opt-hide-images" aria-pressed="false">
+          <span class="a11y-tile-title">Resimleri Gizle</span>
+          <span class="a11y-tile-state" id="state-hide-images">Kapalı</span>
+        </button>
+
+        <button type="button" class="a11y-tile-btn" id="opt-stop-anim" aria-pressed="false">
+          <span class="a11y-tile-title">Animasyonları Durdur</span>
+          <span class="a11y-tile-state" id="state-stop-anim">Kapalı</span>
+        </button>
+
+        <button type="button" class="a11y-tile-btn" id="opt-font-family" aria-pressed="false">
+          <span class="a11y-tile-title">Fontlar</span>
+          <span class="a11y-tile-state" id="state-font-family">Varsayılan</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="a11y-panel-footer">
+      <button type="button" id="a11y-reset-btn" class="a11y-reset-btn">
+        Seçimleri Temizle
+      </button>
+    </div>
+  </aside>
 </body>
 </html>
